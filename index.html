@@ -1,0 +1,480 @@
+<!DOCTYPE html>
+<html lang="zh-CN" dir="ltr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="format-detection" content="telephone=no">
+<title>一般现在时 vs 一般过去时 · 手机练习</title>
+<style>
+  *{box-sizing:border-box;}
+  html,body{margin:0;padding:0;}
+  body{
+    font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;
+    background:#f4f6f9;color:#1f2937;line-height:1.6;
+    -webkit-text-size-adjust:100%;-webkit-tap-highlight-color:transparent;
+  }
+  .wrap{max-width:640px;margin:0 auto;padding:18px 14px 44px;}
+  header h1{font-size:20px;margin:0 0 10px;letter-spacing:.3px;}
+  .goal{
+    font-size:14px;color:#4b5563;background:#fff;border-left:4px solid #2563eb;
+    padding:10px 12px;border-radius:10px;margin:0 0 12px;
+  }
+  .goal b{color:#1f2937;}
+  .progress{position:sticky;top:0;z-index:5;background:#f4f6f9;padding:6px 0 10px;}
+  .bar{height:8px;background:#e5e7eb;border-radius:99px;overflow:hidden;}
+  .bar i{display:block;height:100%;width:0;background:#2563eb;transition:width .25s ease;border-radius:99px;}
+  .ptext{display:block;font-size:13px;color:#6b7280;margin-top:6px;}
+  .card{
+    background:#fff;border-radius:14px;padding:14px 14px 6px;margin:0 0 14px;
+    box-shadow:0 1px 3px rgba(16,24,40,.07);
+  }
+  .card.missing{box-shadow:0 0 0 2px #f59e0b inset;}
+  .card.shake{animation:shake .4s ease;}
+  @keyframes shake{
+    0%,100%{transform:translateX(0);}
+    20%{transform:translateX(-5px);}
+    40%{transform:translateX(5px);}
+    60%{transform:translateX(-3px);}
+    80%{transform:translateX(3px);}
+  }
+  .qhead{display:flex;align-items:center;gap:8px;margin-bottom:6px;}
+  .qno{font-size:13px;font-weight:700;color:#2563eb;}
+  .qtag{font-size:11px;color:#6b7280;background:#f3f4f6;border-radius:99px;padding:2px 9px;}
+  .ctx{
+    font-size:14px;color:#374151;background:#f9fafb;border-radius:8px;
+    padding:8px 10px;margin:0 0 8px;
+  }
+  .stem{font-size:16px;font-weight:500;margin:0 0 12px;}
+  .opts{display:flex;flex-direction:column;gap:8px;padding-bottom:8px;}
+  .opt{
+    display:flex;align-items:flex-start;gap:10px;width:100%;min-height:48px;
+    text-align:left;background:#fff;border:1.5px solid #e5e7eb;border-radius:12px;
+    padding:12px;font-size:15px;color:#1f2937;font-family:inherit;line-height:1.45;
+    cursor:pointer;transition:background .15s,border-color .15s;
+  }
+  .opt:active{background:#f3f4f6;}
+  .letter{
+    flex:0 0 24px;height:24px;border-radius:50%;background:#eef2ff;color:#3730a3;
+    font-size:13px;font-weight:700;display:flex;align-items:center;justify-content:center;
+    margin-top:1px;
+  }
+  .otext{flex:1;}
+  .opt.selected{border-color:#2563eb;background:#eff6ff;}
+  .opt.selected .letter{background:#2563eb;color:#fff;}
+  .opt.correct{border-color:#16a34a;background:#f0fdf4;}
+  .opt.correct .letter{background:#16a34a;color:#fff;}
+  .opt.wrong{border-color:#dc2626;background:#fef2f2;}
+  .opt.wrong .letter{background:#dc2626;color:#fff;}
+  .opt[disabled]{cursor:default;}
+  .badge{
+    font-size:11px;color:#374151;background:#e5e7eb;border-radius:99px;
+    padding:2px 8px;white-space:nowrap;margin-top:2px;flex:0 0 auto;
+  }
+  .opt.correct .badge{background:#dcfce7;color:#166534;}
+  .opt.wrong .badge{background:#fee2e2;color:#991b1b;}
+  .fb{border-top:1px dashed #e5e7eb;margin-top:2px;padding:10px 2px 8px;}
+  .fb-line{font-size:14px;margin:0 0 6px;color:#374151;}
+  .fb-line b{color:#111827;}
+  .fb-why{font-size:14px;margin:0 0 8px;color:#1f2937;}
+  .fb-why b{color:#166534;}
+  .fb.no .fb-why b{color:#b45309;}
+  .fb-list{margin:0;padding-left:18px;font-size:13.5px;color:#4b5563;}
+  .fb-list li{margin-bottom:5px;}
+  .fb-list li b{color:#6b7280;}
+  .notice{
+    background:#fff7ed;border:1px solid #fed7aa;color:#9a3412;font-size:14px;
+    padding:10px 12px;border-radius:10px;margin-bottom:12px;
+  }
+  .result{
+    background:#fff;border-radius:14px;padding:16px 14px;margin-bottom:14px;
+    text-align:center;box-shadow:0 1px 3px rgba(16,24,40,.07);
+  }
+  .score{font-size:34px;font-weight:700;color:#2563eb;line-height:1.2;}
+  .score .slash{font-size:18px;color:#9ca3af;font-weight:600;margin-left:4px;}
+  .scoreline{font-size:14px;color:#4b5563;margin:6px 0 0;}
+  .perfect{font-size:14px;color:#166534;background:#f0fdf4;border-radius:8px;padding:8px;margin:10px 0 0;}
+  .tip{font-size:14px;color:#9a3412;background:#fff7ed;border-radius:8px;padding:8px;margin:10px 0 0;}
+  .actions{display:flex;flex-direction:column;gap:10px;margin-top:6px;}
+  .btn{
+    width:100%;min-height:48px;border-radius:12px;border:1.5px solid #cbd5e1;
+    background:#fff;color:#1f2937;font-size:16px;font-family:inherit;font-weight:600;
+    cursor:pointer;transition:opacity .15s,background .15s;
+  }
+  .btn:active{opacity:.85;}
+  .btn.primary{background:#2563eb;border-color:#2563eb;color:#fff;}
+  .btn[hidden]{display:none;}
+  .rtl{direction:rtl;text-align:right;unicode-bidi:isolate;}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header>
+    <h1>一般现在时 vs 一般过去时</h1>
+    <p class="goal"><b>学习目标：</b>能区分“每天的习惯”（一般现在时）和“过去发生的动作”（一般过去时），并在句子中选对动词形式。</p>
+    <div class="progress">
+      <div class="bar"><i id="barFill"></i></div>
+      <span class="ptext" id="progressText">已答 0 / 5</span>
+    </div>
+  </header>
+
+  <div class="notice" id="notice" hidden></div>
+
+  <main id="quiz"></main>
+
+  <section class="result" id="result" hidden></section>
+
+  <div class="actions">
+    <button type="button" class="btn primary" id="submitBtn">交卷</button>
+    <button type="button" class="btn" id="wrongBtn" hidden>只练错题</button>
+    <button type="button" class="btn" id="resetBtn" hidden>全部重做</button>
+  </div>
+
+</div>
+
+<script>
+(function () {
+  'use strict';
+
+  var LETTERS = ['A', 'B', 'C', 'D'];
+
+  var QUESTIONS = [
+    {
+      tag: '理解',
+      context: '',
+      stem: '下面哪一句表示“每天、经常发生的习惯性动作”？',
+      options: [
+        'My sister watered the flowers yesterday.',
+        'My sister is watering the flowers now.',
+        'My sister waters the flowers every morning.',
+        'My sister will water the flowers tomorrow.'
+      ],
+      answer: 2,
+      why: 'every morning 表示反复出现的习惯，要用一般现在时；主语 My sister 是第三人称单数，动词要加 -s，所以是 waters。',
+      others: {
+        0: 'watered 是一般过去时，需要 yesterday 这类过去时间，本句没有过去时间，句子不成立。',
+        1: 'is watering 是现在进行时，表示“此刻正在浇花”，和 every morning 的习惯含义不符。',
+        3: 'will water 表示将来才做的事，与 every morning 表示的日常习惯冲突。'
+      }
+    },
+    {
+      tag: '理解',
+      context: '',
+      stem: '下面哪一句表示“过去已经发生并且已经结束的动作”？',
+      options: [
+        'We visited the museum last Friday.',
+        'We visit the museum every Friday.',
+        'We are visiting the museum now.',
+        'We will visit the museum next Friday.'
+      ],
+      answer: 0,
+      why: 'last Friday 是明确的过去时间，动作已经完成，要用一般过去时 visited。',
+      others: {
+        1: 'visit 是一般现在时，描述的是每周五的固定习惯，不是过去已经结束的动作。',
+        2: 'are visiting 是现在进行时，表示此刻正在进行，与“过去结束”无关。',
+        3: 'will visit 表示将来才去，动作还没发生。'
+      }
+    },
+    {
+      tag: '情境',
+      context: 'Tina 的早晨总是很忙。',
+      stem: 'Tina ___ breakfast for her family before seven every day.',
+      options: [
+        'prepared',
+        'was preparing',
+        'will prepare',
+        'prepares'
+      ],
+      answer: 3,
+      why: 'every day 表示长期习惯，要用一般现在时；主语 Tina 是第三人称单数，动词用 prepares。',
+      others: {
+        0: 'prepared 是一般过去时，需要 yesterday、last week 这类过去时间，和 every day 冲突。',
+        1: 'was preparing 是过去进行时，强调过去某一时刻正在做，句中没有任何过去时间点。',
+        2: 'will prepare 表示将来才做，与 every day 表示的日常安排不符。'
+      }
+    },
+    {
+      tag: '情境',
+      context: 'Mom pointed at the empty plate. “Where are the cookies?”',
+      stem: '“Sorry, Mom. I ___ them all an hour ago.”',
+      options: [
+        'eat',
+        'ate',
+        'am eating',
+        'will eat'
+      ],
+      answer: 1,
+      why: 'an hour ago 是过去的时间点，饼干已经被吃完了，所以用一般过去时 ate。',
+      others: {
+        0: 'eat 是一般现在时，不能和 an hour ago 这样的过去时间搭配。',
+        2: 'am eating 表示此刻正在吃，和“盘子已经空了”矛盾。',
+        3: 'will eat 表示还没吃，与 an hour ago 已经发生的事实矛盾。'
+      }
+    },
+    {
+      tag: '迁移',
+      context: '新场景：爷爷听新闻。',
+      stem: 'My grandfather usually ___ the news on the radio, but last night he ___ it on TV.',
+      options: [
+        'listened; watches',
+        'listens; watches',
+        'listens; watched',
+        'listened; watched'
+      ],
+      answer: 2,
+      why: 'usually 表示长期习惯，用一般现在时 listens；last night 表示过去的时间，用一般过去时 watched。两个分句时间不同，时态也必须不同。',
+      others: {
+        0: '第一空 listened 和 usually 表示的习惯不符；第二空 watches 和 last night 冲突。',
+        1: '第二空 watches 是现在时，不能与 last night 搭配。',
+        3: '第一空 listened 是过去时，不能与 usually 表示的习惯搭配。'
+      }
+    }
+  ];
+
+  var ALL = QUESTIONS.map(function (_, i) { return i; });
+
+  var state = {
+    pool: ALL.slice(),
+    answers: {},
+    submitted: false
+  };
+
+  var quizEl = document.getElementById('quiz');
+  var noticeEl = document.getElementById('notice');
+  var resultEl = document.getElementById('result');
+  var submitBtn = document.getElementById('submitBtn');
+  var wrongBtn = document.getElementById('wrongBtn');
+  var resetBtn = document.getElementById('resetBtn');
+  var barFill = document.getElementById('barFill');
+  var progressText = document.getElementById('progressText');
+
+  function answeredCount() {
+    return state.pool.filter(function (qi) {
+      return state.answers[qi] !== undefined;
+    }).length;
+  }
+
+  function wrongList() {
+    return state.pool.filter(function (qi) {
+      return state.answers[qi] !== QUESTIONS[qi].answer;
+    });
+  }
+
+  function optionHTML(qi, oi, q, sel) {
+    var cls = 'opt';
+    var badge = '';
+
+    if (state.submitted) {
+      if (oi === q.answer) {
+        cls += ' correct';
+        badge = '<span class="badge">正确答案</span>';
+      }
+      if (oi === sel) {
+        if (oi === q.answer) {
+          badge = '<span class="badge">你的选择 · 正确</span>';
+        } else {
+          cls += ' wrong';
+          badge = '<span class="badge">你的选择</span>';
+        }
+      }
+    } else if (oi === sel) {
+      cls += ' selected';
+    }
+
+    return '<button type="button" class="' + cls + '"' +
+      ' data-qi="' + qi + '" data-oi="' + oi + '"' +
+      ' aria-pressed="' + (oi === sel) + '"' +
+      (state.submitted ? ' disabled' : '') + '>' +
+      '<span class="letter">' + LETTERS[oi] + '</span>' +
+      '<span class="otext">' + q.options[oi] + '</span>' +
+      badge +
+      '</button>';
+  }
+
+  function feedbackHTML(qi) {
+    var q = QUESTIONS[qi];
+    var sel = state.answers[qi];
+    var ok = sel === q.answer;
+    var listHTML = '';
+
+    [0, 1, 2, 3].forEach(function (oi) {
+      if (oi === q.answer) { return; }
+      if (!q.others.hasOwnProperty(oi)) { return; }
+      listHTML += '<li><b>' + LETTERS[oi] + '</b>：' + q.others[oi] + '</li>';
+    });
+
+    return '<div class="fb' + (ok ? '' : ' no') + '">' +
+      '<p class="fb-line">你的选择：<b>' + LETTERS[sel] + '</b>　正确答案：<b>' + LETTERS[q.answer] + '</b> ' + (ok ? '✅' : '❌') + '</p>' +
+      '<p class="fb-why"><b>正确依据：</b>' + q.why + '</p>' +
+      '<ul class="fb-list">' + listHTML + '</ul>' +
+      '</div>';
+  }
+
+  function cardHTML(qi, order) {
+    var q = QUESTIONS[qi];
+    var sel = state.answers[qi];
+    var cls = 'card';
+
+    if (state.submitted) {
+      cls += (sel === q.answer) ? ' ok-card' : ' no-card';
+    }
+
+    var optsHTML = q.options.map(function (_, oi) {
+      return optionHTML(qi, oi, q, sel);
+    }).join('');
+
+    return '<article class="' + cls + '" id="q-' + qi + '" data-qi="' + qi + '">' +
+      '<div class="qhead"><span class="qno">第 ' + (order + 1) + ' 题</span>' +
+      '<span class="qtag">' + q.tag + '</span></div>' +
+      (q.context ? '<p class="ctx">' + q.context + '</p>' : '') +
+      '<p class="stem">' + q.stem + '</p>' +
+      '<div class="opts">' + optsHTML + '</div>' +
+      (state.submitted ? feedbackHTML(qi) : '') +
+      '</article>';
+  }
+
+  function updateProgress() {
+    var done = answeredCount();
+    var total = state.pool.length;
+    progressText.textContent = '已答 ' + done + ' / ' + total;
+    barFill.style.width = (total ? (done / total) * 100 : 0) + '%';
+  }
+
+  function updateButtons() {
+    submitBtn.hidden = state.submitted;
+    resetBtn.hidden = !state.submitted;
+    wrongBtn.hidden = !(state.submitted && wrongList().length > 0);
+  }
+
+  function updateResult() {
+    if (!state.submitted) {
+      resultEl.hidden = true;
+      resultEl.innerHTML = '';
+      return;
+    }
+
+    var total = state.pool.length;
+    var score = state.pool.filter(function (qi) {
+      return state.answers[qi] === QUESTIONS[qi].answer;
+    }).length;
+
+    var tail = (score === total)
+      ? '<p class="perfect">全部正确，很棒！点“全部重做”可以再练一遍。</p>'
+      : '<p class="tip">先看下面每题的解析，再点“只练错题”把错的过一遍。</p>';
+
+    resultEl.innerHTML =
+      '<div class="score">' + score + '<span class="slash">/ ' + total + '</span></div>' +
+      '<p class="scoreline">本轮得分：' + score + ' / ' + total + ' 分（每题 1 分）</p>' +
+      tail;
+    resultEl.hidden = false;
+  }
+
+  function render() {
+    var html = '';
+    state.pool.forEach(function (qi, order) {
+      html += cardHTML(qi, order);
+    });
+    quizEl.innerHTML = html;
+    updateProgress();
+    updateResult();
+    updateButtons();
+  }
+
+  function clearMarks() {
+    var cards = quizEl.querySelectorAll('.card');
+    for (var i = 0; i < cards.length; i++) {
+      cards[i].classList.remove('missing', 'shake');
+    }
+  }
+
+  function showNotice(missing) {
+    var nums = missing.map(function (qi) {
+      return state.pool.indexOf(qi) + 1;
+    });
+
+    noticeEl.hidden = false;
+    noticeEl.textContent = '还有第 ' + nums.join('、') + ' 题没有作答，已经帮你定位到第 ' + nums[0] + ' 题。';
+
+    clearMarks();
+
+    missing.forEach(function (qi) {
+      var el = document.getElementById('q-' + qi);
+      if (el) { el.classList.add('missing', 'shake'); }
+    });
+
+    var first = document.getElementById('q-' + missing[0]);
+    if (first) {
+      first.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    }
+
+    window.setTimeout(function () {
+      missing.forEach(function (qi) {
+        var el = document.getElementById('q-' + qi);
+        if (el) { el.classList.remove('shake'); }
+      });
+    }, 1200);
+  }
+
+  function startRound(pool) {
+    state.pool = pool.slice();
+    state.answers = {};
+    state.submitted = false;
+
+    noticeEl.hidden = true;
+    noticeEl.textContent = '';
+    resultEl.hidden = true;
+    resultEl.innerHTML = '';
+
+    render();
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+
+  quizEl.addEventListener('click', function (e) {
+    var btn = e.target.closest ? e.target.closest('.opt') : null;
+    if (!btn || state.submitted) { return; }
+
+    var qi = parseInt(btn.getAttribute('data-qi'), 10);
+    var oi = parseInt(btn.getAttribute('data-oi'), 10);
+    if (isNaN(qi) || isNaN(oi)) { return; }
+
+    if (state.answers[qi] === oi) {
+      delete state.answers[qi];
+    } else {
+      state.answers[qi] = oi;
+    }
+
+    noticeEl.hidden = true;
+    render();
+  });
+
+  submitBtn.addEventListener('click', function () {
+    var missing = state.pool.filter(function (qi) {
+      return state.answers[qi] === undefined;
+    });
+
+    if (missing.length > 0) {
+      showNotice(missing);
+      return;
+    }
+
+    noticeEl.hidden = true;
+    state.submitted = true;
+    render();
+    resultEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  });
+
+  wrongBtn.addEventListener('click', function () {
+    var list = wrongList();
+    if (list.length === 0) { return; }
+    startRound(list);
+  });
+
+  resetBtn.addEventListener('click', function () {
+    startRound(ALL);
+  });
+
+  startRound(ALL);
+})();
+</script>
+</body>
+</html>
